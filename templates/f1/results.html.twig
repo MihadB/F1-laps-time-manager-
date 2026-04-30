@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container-fluid py-5" style="background-color: #0b0b0b; min-height: 100vh;">
+    <div class="container">
+        <h2 class="text-white text-uppercase fw-black mb-4" style="letter-spacing: 1px; border-left: 4px solid #e10600; padding-left: 15px;">
+            Race Results <span class="text-muted fw-light">| {{ session.circuit }}</span>
+        </h2>
+
+        <div class="card border-0 shadow-lg" style="background-color: #15151e; border-radius: 10px; overflow: hidden;">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0 align-middle">
+                    <thead style="background-color: #0b0b0b;">
+                        <tr class="text-muted small uppercase" style="font-size: 0.75rem;">
+                            <th class="ps-4 py-3">POS</th>
+                            <th>DRIVER</th>
+                            <th>TEAM</th>
+                            <th class="text-center">LAPS</th>
+                            <th class="text-end pe-4">TIME / GAP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in ranking %}
+                            <tr style="border-bottom: 1px solid #252525;">
+                                <td class="ps-4 fw-bold text-white">{{ loop.index }}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        
+                                        <img src="{{ asset('uploads/pilots/default.png') }}" class="rounded-circle me-3 border border-secondary" width="35" height="35">
+                                        <span class="fw-bold text-white">{{ item.lap.pilot.name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        
+                                        <div class="rounded-circle bg-f1 me-2" style="width: 12px; height: 12px;"></div>
+                                        <span class="text-muted small">{{ app.user.team }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-center text-white">{{ item.lap.lapNumber }}</td>
+                                <td class="text-end pe-4 font-monospace {{ loop.first ? 'text-f1' : 'text-info' }}">
+                                    {{ loop.first ? item.lap.time : '+' ~ item.gap }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .fw-black { font-weight: 900; }
+    .text-f1 { color: #e10600; }
+    .bg-f1 { background-color: #e10600; }
+    
+    /* Effet au survol des lignes pour un look pro */
+    .table-hover tbody tr:hover {
+        background-color: #1f1f27 !important;
+        transition: 0.2s;
+    }
+</style>
+{% endblock %}

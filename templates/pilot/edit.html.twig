@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le Pilote - F1 Timing{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white p-4">
+                    <h2 class="h4 mb-0 text-uppercase">
+                        <i class="bi bi-pencil-square text-warning me-2"></i> Modifier le profil : {{ pilot.name }}
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted mb-4">Mettez à jour les informations du pilote pour l'écurie <strong>{{ pilot.team }}</strong>.</p>
+
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nom Complet</label>
+                            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Numéro de course</label>
+                                {{ form_widget(form.driver_number, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Nationalité</label>
+                                {{ form_widget(form.nationality, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Couleur de l'interface</label>
+                            {{ form_widget(form.team_color, {'attr': {'class': 'form-control form-control-color w-100'}}) }}
+                            <small class="text-muted">Cette couleur sera utilisée pour afficher les temps au tour de ce pilote.</small>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark">
+                                <i class="bi bi-save-fill me-2"></i>ENREGISTRER LES MODIFICATIONS
+                            </button>
+                            <a href="{{ path('app_team_pilots') }}" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+            
+            
+            <div class="mt-4 text-center">
+                <form method="post" action="{{ path('app_pilot_delete', {'id': pilot.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce pilote ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ pilot.id) }}">
+                    <button class="btn btn-link text-danger text-decoration-none">
+                        <i class="bi bi-trash"></i> Supprimer définitivement le pilote
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

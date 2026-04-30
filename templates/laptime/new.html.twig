@@ -1,0 +1,133 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<style>
+    
+    .card-body label {
+        color: #ffffff !important;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        margin-top: 10px;
+        margin-bottom: 5px;
+        display: block;
+    }
+    .card-body input, .card-body select {
+        background-color: #1a1a1a !important;
+        border: 1px solid #444 !important;
+        color: #ffffff !important;
+    }
+    .card-body input:focus, .card-body select:focus {
+        border-color: #e10600 !important;
+        box-shadow: 0 0 0 0.25rem rgba(225, 6, 0, 0.25) !important;
+    }
+</style>
+
+<div class="container-fluid bg-dark text-white p-4">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card bg-black border-danger shadow-lg">
+                <div class="card-header bg-danger text-white fw-bold text-uppercase">
+                    <i class="fas fa-stopwatch me-2"></i> Record Lap - {{ session.circuit }}
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                        {{ form_widget(form) }}
+                        <button type="submit" class="btn btn-danger w-100 fw-bold mt-4 shadow">
+                            VALIDATE & NEXT LAP
+                        </button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+            <a href="{{ path('app_session_show', {id: session.id}) }}" class="btn btn-link text-white-50 mt-2 text-decoration-none">
+                <i class="fas fa-chevron-left small"></i> Finish & Go to Dashboard
+            </a>
+        </div>
+
+        <div class="col-md-7">
+            <h3 class="text-uppercase fw-black mb-3" style="letter-spacing: 1px;">Live Standings</h3>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover border-secondary">
+                    <thead class="text-secondary small text-uppercase">
+                        <tr>
+                            <th class="border-0">Pos</th>
+                            <th class="border-0">Driver</th>
+                            <th class="border-0">Time</th>
+                            <th class="border-0">Tyre</th>
+                            <th class="border-0 text-end">Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        {% set displayedPilots = [] %}
+                        {% set pos = 0 %}
+
+                        {% for lap in laptimes|sort((a, b) => a.time|replace({':': ''}) <=> b.time|replace({':': ''})) %}
+                            {% if lap.pilot.id not in displayedPilots %}
+                                {% set pos = pos + 1 %}
+                                {% set displayedPilots = displayedPilots|merge([lap.pilot.id]) %}
+                                
+                                <tr class="{{ pos == 1 ? 'table-active border-start border-warning border-4' : '' }}">
+                                    <td class="py-3">{{ pos }}</td>
+                                    <td class="fw-bold py-3">{{ lap.pilot.name }}</td>
+                                    <td class="font-monospace text-info py-3">{{ lap.time }}</td>
+                                    <td class="py-3">
+                                        <span class="badge border border-secondary small">{{ lap.typeCompound }}</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{{ path('app_laptime_edit', {'id': lap.id}) }}" class="btn btn-sm btn-outline-warning">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Waiting for first lap...</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{#  script nta3 Les seteurs bach yt7ssb le temps directement #}
+<script>
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const allInputs = document.querySelectorAll('.card-body input');
+        const s1Input = allInputs[1];
+        const s2Input = allInputs[2];
+        const s3Input = allInputs[3];
+        const totalInput = allInputs[4];
+
+        function calculateTotal() {
+            let v1 = parseFloat(s1Input.value.replace(',', '.')) || 0;
+            let v2 = parseFloat(s2Input.value.replace(',', '.')) || 0;
+            let v3 = parseFloat(s3Input.value.replace(',', '.')) || 0;
+            let totalSeconds = v1 + v2 + v3;
+
+            if (totalSeconds > 0) {
+                let minutes = Math.floor(totalSeconds / 60);
+                let seconds = (totalSeconds % 60).toFixed(3);
+                let formattedSeconds = seconds < 10 ? '0' + seconds : seconds;
+                totalInput.value = minutes + ":" + formattedSeconds;
+            }
+        }
+
+        [s1Input, s2Input, s3Input].forEach(input => {
+            if (input) {
+                input.addEventListener('input', calculateTotal);
+                input.style.borderLeft = "4px solid #e10600";
+            }
+        });
+
+        if (totalInput) {
+            totalInput.style.color = "#00d2be";
+            totalInput.style.fontWeight = "bold";
+        }
+    });
+</script>
+{% endblock %}

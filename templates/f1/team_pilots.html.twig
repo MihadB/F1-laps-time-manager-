@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Team - F1 Timing{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-5" style="background-color: #0b0b0b; min-height: 100vh;">
+    <div class="d-flex justify-content-between align-items-end mb-5 border-bottom border-secondary pb-3">
+        <h1 class="text-white fw-black text-uppercase display-3 mb-0">Drivers</h1>
+        <a href="{{ path('app_pilot_new') }}" class="btn btn-danger fw-bold rounded-0">ADD NEW PILOT</a>
+    </div>
+
+    <div class="row g-4">
+        {% for pilot in pilots %}
+            <div class="col-xl-6">
+                
+                <div class="driver-card position-relative overflow-hidden shadow-lg" 
+                     style="background: linear-gradient(135deg, #15151e 0%, #15151e 60%, {{ pilot.teamColor|default('#333') }} 160%); border-radius: 15px; min-height: 300px;">
+                    
+                    <div class="row g-0 h-100">
+                        <div class="col-7 p-4" style="z-index: 2;">
+                            
+                            <img src="https://flagcdn.com/w40/{{ pilot.nationality|lower|slice(0, 2) }}.png" width="25" class="mb-2 shadow">
+                            
+                            <h2 class="text-white fw-black text-uppercase display-5 mb-0" style="line-height: 0.85;">
+                                <small class="d-block fs-5 text-muted fw-normal">{{ pilot.name|split(' ')[0] }}</small>
+                                {{ pilot.name|split(' ')[1]|default('') }}
+                            </h2>
+
+                            <div class="mt-4">
+                                
+                                <span class="display-2 fw-black" style="color: {{ pilot.teamColor }}; opacity: 0.6;">
+                                    #{{ pilot.driverNumber|default('00') }}
+                                </span>
+                            </div>
+
+                            <div class="mt-4">
+                                <a href="{{ path('app_pilot_edit', {id: pilot.id}) }}" class="btn btn-outline-secondary btn-sm rounded-0">EDIT</a>
+                            </div>
+                        </div>
+
+                        <div class="col-5 d-flex align-items-end justify-content-end">
+                            
+                            <img src="{{ asset('uploads/pilots/' ~ (pilot.photo|default('default_pilot.png'))) }}" 
+                                 class="img-fluid" style="max-height: 320px; z-index: 1; filter: drop-shadow(-10px 5px 15px rgba(0,0,0,0.5));" 
+                                 alt="{{ pilot.name }}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .fw-black { font-weight: 900; }
+    .driver-card { transition: transform 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+    .driver-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); }
+</style>
+{% endblock %}

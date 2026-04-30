@@ -1,0 +1,16 @@
+services:
+    _defaults:
+        autowire: true      
+        autoconfigure: true 
+
+    # C'est ici que l'erreur se trouve
+    App\:
+        resource: '../../src/' # On remonte de DEUX niveaux depuis config/packages/
+        exclude:
+            - '../../src/Entity/'
+            - '../../src/Kernel.php'
+
+    # config/services.yaml
+parameters:
+    # Ce paramètre définit le chemin absolu vers ton nouveau dossier
+    pilots_directory: '%kernel.project_dir%/public/uploads/pilots'

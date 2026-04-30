@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Race Classification - F1 Timing{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4 animate__animated animate__fadeIn" style="background-color: #0b0b0b; min-height: 100vh;">
+    
+    {% if session %}
+        
+        <div class="row border-bottom border-secondary mb-4 pb-3 align-items-end">
+            <div class="col-md-8">
+                <h5 class="text-danger fw-bold text-uppercase mb-1" style="letter-spacing: 2px;">Race Classification</h5>
+                <h1 class="fw-black text-uppercase text-white display-5 mb-0">{{ session.circuit }}</h1>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="badge rounded-0 px-3 py-2 bg-secondary text-uppercase" style="font-size: 0.7rem;">Official Results</span>
+            </div>
+        </div>
+
+        
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle border-0">
+                <thead class="text-secondary small text-uppercase" style="background-color: #15151e;">
+                    <tr>
+                        <th class="ps-3">Pos</th>
+                        <th>Driver</th>
+                        <th>Nat</th>
+                        <th>Car</th>
+                        <th class="text-end pe-3">Best Lap</th>
+                    </tr>
+                </thead>
+                <tbody>
+                
+{% for lap in classification|sort((a, b) => a.time|replace({':': ''}) <=> b.time|replace({':': ''})) %}
+    <tr class="border-bottom border-dark" style="background-color: #0b0b0b;">
+        <td class="fw-bold fs-4 ps-3 text-white">{{ loop.index }}</td>
+        <td>
+            <div class="d-flex align-items-center">
+                
+                <div style="width: 4px; height: 35px; background: {{ lap.pilot.team_color|default('#e10600') }};" class="me-3 shadow-sm"></div>
+                <div>
+                    
+                    <span style="color: #949498; font-size: 0.7rem;" class="text-uppercase">{{ lap.pilot.name|split(' ')[0] }}</span><br>
+                    <span class="fw-bold text-white text-uppercase fs-5">{{ lap.pilot.name|split(' ')[1]|default('') }}</span>
+                </div>
+            </div>
+        </td>
+        <td>
+            <img src="https://flagcdn.com/w40/{{ lap.pilot.nationality|default('un')|lower|slice(0, 2) }}.png" width="22" class="shadow-sm border border-secondary">
+        </td>
+       
+        <td class="text-uppercase small" style="color: #949498;">{{ lap.pilot.team }}</td>
+        <td class="text-end font-monospace fw-bold text-info pe-3 fs-5">{{ lap.time }}</td>
+    </tr>
+{% else %}
+    <tr>
+        <td colspan="5" class="text-center py-5 text-muted uppercase small">No lap times recorded for this session yet.</td>
+    </tr>
+{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-exclamation-triangle text-f1 display-1"></i>
+            <h2 class="text-white mt-4">NO SESSION FOUND</h2>
+            <p class="text-muted">Please create a session first to see race results.</p>
+            <a href="{{ path('app_session_new') }}" class="btn btn-f1 mt-3">Create New Session</a>
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    .fw-black { font-weight: 900; }
+    .text-f1 { color: #e10600; }
+    .btn-f1 { background-color: #e10600; color: white; border-radius: 0; font-weight: bold; padding: 10px 25px; transition: 0.3s; }
+    .btn-f1:hover { background-color: #b30500; color: white; }
+    
+    .table-hover tbody tr:hover {
+        background-color: #15151e !important;
+        transition: 0.2s ease;
+    }
+</style>
+{% endblock %}

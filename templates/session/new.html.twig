@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Session - F1 Timing{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white p-4">
+                    <h2 class="h4 mb-0 text-uppercase"><i class="bi bi-flag-fill text-danger me-2"></i> Créer une Session</h2>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(form) }}
+                        
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Grand Prix / Circuit</label>
+                            {{ form_widget(form.circuit) }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Session Type</label>
+                                {{ form_widget(form.type) }}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Date and Time</label>
+                                {{ form_widget(form.session_date) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"> weather Conditions</label>
+                            {{ form_widget(form.weather) }}
+                        </div>
+
+                        <div class="mb-3 form-check form-switch">
+                            {{ form_widget(form.is_active) }}
+                            <label class="form-check-label fw-bold">  active Session </label>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg fw-bold">
+                                <i class="bi bi-plus-circle me-2"></i>CREATE SESSION
+                            </button>
+                            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

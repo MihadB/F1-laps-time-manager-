@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h2 class="h4 mb-0 text-uppercase">Créer un compte Manager F1</h2>
+            </div>
+            <div class="card-body p-4">
+                {{ form_start(registrationForm) }}
+                    
+                    
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.username, 'User Name', {'label_attr': {'class': 'fw-bold'}}) }}
+                        {{ form_widget(registrationForm.username, {'attr': {'class': 'form-control'}}) }}
+                        
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(registrationForm.username) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'fw-bold'}}) }}
+                        {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(registrationForm.email) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.team, 'Choose your Team', {'label_attr': {'class': 'fw-bold'}}) }}
+                        {{ form_widget(registrationForm.team, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.plainPassword, 'Password', {'label_attr': {'class': 'fw-bold'}}) }}
+                        {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                        <div class="text-danger small mt-1">
+                            {{ form_errors(registrationForm.plainPassword) }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 py-2 fw-bold text-uppercase">S'inscrire au Paddock</button>
+                {{ form_end(registrationForm) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

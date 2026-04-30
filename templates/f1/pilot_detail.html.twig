@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">Profil Pilote</div>
+            <div class="card-body text-center">
+                <h2 class="mb-0">{{ pilot.name }}</h2>
+                <p class="text-danger fw-bold fs-4">#{{ pilot.driverNumber }}</p>
+                <hr>
+                <p>Équipe: <strong>{{ pilot.team }}</strong></p>
+                <p>Pays: <strong>{{ pilot.nationality }}</strong></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h3>Historique des Chronos</h3>
+        <table class="table table-hover bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Lap</th>
+                    <th>Temps</th>
+                    <th>S1</th>
+                    <th>S2</th>
+                    <th>S3</th>
+                    <th>Pneu</th>
+                    <th>Validité</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lap in pilot.laptimes %}
+                <tr>
+                    <td>{{ lap.lapNumber }}</td>
+                    <td class="fw-bold">{{ lap.time }}</td>
+                    <td>{{ lap.sector1 }}</td>
+                    <td>{{ lap.sector2 }}</td>
+                    <td>{{ lap.sector3 }}</td>
+                    <td><span class="badge rounded-pill bg-secondary">{{ lap.typeCompound }}</span></td>
+                    <td>
+                        {% if lap.isValid %}
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                        {% else %}
+                            <i class="bi bi-x-circle-fill text-danger"></i>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

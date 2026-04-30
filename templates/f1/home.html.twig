@@ -1,0 +1,203 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paddock - F1 Timing Manager{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-5">
+    
+    
+<div id="f1HeroCarousel" class="carousel slide carousel-fade mb-5 shadow-lg" data-bs-ride="carousel">
+    
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#f1HeroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#f1HeroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#f1HeroCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#f1HeroCarousel" data-bs-slide-to="3"></button>
+    </div>
+
+    <div class="carousel-inner">
+        
+        <div class="carousel-item active" data-bs-interval="5000">
+            <div class="f1-hero-banner-image" style="background-image: linear-gradient(rgba(21, 21, 30, 0.7), rgba(21, 21, 30, 0.7)), url('{{ asset('images/cars/mclarencarright.avif') }}');">
+                <div class="carousel-caption-center text-center animate__animated animate__fadeIn">
+                    <h1 class="display-3 fw-bold text-uppercase">F1 <span class="text-f1">TIMING</span> MANAGER</h1>
+                    <p class="lead fs-4 opacity-75">Live Data Connection: Optimize every thousandth of a second.</p>
+                    {% if app.user %}
+                        <div class="mt-4">
+                            <span class="badge rounded-pill bg-f1 px-3 py-2 text-uppercase">Manager: {{ app.user.username }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="carousel-item" data-bs-interval="5000">
+            <div class="f1-hero-banner-image" style="background-image: linear-gradient(rgba(21, 21, 30, 0.7), rgba(21, 21, 30, 0.7)), url('{{ asset('images/cars/redbullracingcarright.avif') }}');">
+                <div class="carousel-caption-center text-center">
+                    <h1 class="display-3 fw-bold text-uppercase">STRATEGY <span class="text-f1">ANALYSIS</span></h1>
+                    <p class="lead fs-4 opacity-75">Every millisecond counts on the road to victory.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="carousel-item" data-bs-interval="5000">
+            <div class="f1-hero-banner-image" style="background-image: linear-gradient(rgba(21, 21, 30, 0.7), rgba(21, 21, 30, 0.7)), url('{{ asset('images/cars/ferraricarright.avif') }}');">
+                <div class="carousel-content text-center">
+                    <h1 class="display-3 fw-bold text-uppercase">PADDOCK <span class="text-f1">CONTROL</span></h1>
+                    <p class="lead fs-4 opacity-75">Monitor your pilots and track performance in real-time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+            <div class="f1-hero-banner-image" style="background-image: linear-gradient(rgba(21, 21, 30, 0.7), rgba(21, 21, 30, 0.7)), url('{{ asset('images/cars/mercedescarright.avif') }}');">
+                <div class="carousel-content text-center">
+                    <h1 class="display-3 fw-bold text-uppercase">RACE <span class="text-f1">STRATEGY</span></h1>
+                    <p class="lead fs-4 opacity-75">Make the right call on pit stops and tire compounds to win.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <div class="container mt-n5">
+        <div class="row g-4 justify-content-center">
+
+            {# Drivers  Card #}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow f1-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="card-body text-center p-5">
+                        <div class="icon-circle bg-light-danger mb-4">
+                            <i class="bi bi-people-fill text-f1 fs-1"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-uppercase">My Drivers</h3>
+                        <p class="text-muted mb-4">Manage your line-up, racing numbers, and driver profiles.</p>
+                        <a href="{{ path('app_team_pilots') }}" class="btn btn-f1-outline stretched-link">Enter Garage</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Sessions Card #}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow f1-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card-body text-center p-5">
+                        <div class="icon-circle bg-light-primary mb-4">
+                            <i class="bi bi-flag-fill text-primary fs-1"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-uppercase">Sessions</h3>
+                        <p class="text-muted mb-4">Schedule your Grands Prix and manage track history and logs.</p>
+                        <a href="{{ path('app_session_new') }}" class="btn btn-primary-outline stretched-link">Calendar</a>
+                    </div>
+                </div>
+            </div>
+
+            {# Timing Card #}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow f1-card highlight animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="card-body text-center p-5">
+                        <div class="icon-circle bg-f1 mb-4">
+                            <i class="bi bi-stopwatch-fill text-white fs-1"></i>
+                        </div>
+                        <h3 class="h4 fw-bold text-uppercase">Live Timing</h3>
+                        <p class="text-muted mb-4">Real-time input for S1, S2, S3 sectors and official lap validation.</p>
+                        
+                        {% if last_session %}
+                            <a href="{{ path('app_laptime_new', {'session_id': last_session.id}) }}" class="btn btn-f1 stretched-link">
+                                RESUME: {{ last_session.circuit }}
+                            </a>
+                        {% else %}
+                            <a href="{{ path('app_session_new') }}" class="btn btn-f1 stretched-link">OPEN SESSION</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --f1-red: #e10600;
+        --f1-black: #15151e;
+    }
+
+    .text-f1 { color: var(--f1-red); }
+    .bg-f1 { background-color: var(--f1-red); }
+
+    
+
+    .f1HeroCarousel {
+        border-bottom: 6px solid var(--f1-red);
+        margin-top: -3rem; 
+    }
+
+    .f1-hero-banner-image {
+        height: 500px; 
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .carousel-caption-center {
+        z-index: 10;
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .carousel-fade .carousel-item {
+        transition-duration: 1s; 
+    }
+
+    .f1-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+    }
+
+    .f1-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2) !important;
+    }
+
+    .f1-card.highlight {
+        border-bottom: 5px solid var(--f1-red);
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .bg-light-danger { background-color: #ffeaea; }
+    .bg-light-primary { background-color: #eaf2ff; }
+
+    .btn-f1 {
+        background-color: var(--f1-red);
+        color: white;
+        font-weight: bold;
+        padding: 12px;
+        text-transform: uppercase;
+        border: none;
+    }
+
+    .btn-f1-outline {
+        border: 2px solid var(--f1-red);
+        color: var(--f1-red);
+        font-weight: bold;
+    }
+
+    .animate__animated {
+        animation-duration: 0.6s;
+    }
+</style>
+{% endblock %}

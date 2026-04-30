@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-black border-warning shadow-lg">
+                <div class="card-header bg-warning text-dark fw-bold text-uppercase">
+                    <i class="fas fa-edit me-2"></i> Corriger le temps : {{ laptime.pilot.name }}
+                </div>
+                <div class="card-body text-white">
+                    {{ form_start(form) }}
+                        {{ form_widget(form) }}
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning flex-grow-1 fw-bold">METTRE À JOUR</button>
+                            <a href="{{ path('app_laptime_new', {'session_id': session.id}) }}" class="btn btn-outline-light">ANNULER</a>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
